@@ -1,0 +1,98 @@
+{% extends 'core/base.html' %}
+{# Hereda la plantilla base (estructura general del sitio) #}
+
+{% block title %}Inicio | Motor Elite{% endblock %}
+{# Define el título que aparecerá en la pestaña del navegador #}
+
+{% block content %}
+{# Bloque donde se coloca el contenido específico de esta página #}
+
+<!-- Sección principal de presentación -->
+<section class="container py-5">
+    <div class="row align-items-center">
+        <!-- Columna izquierda: texto de bienvenida y beneficios -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <h1 class="display-4 brand-font mb-3">Motor Elite</h1>
+            <p class="lead">
+                Especialistas en compra y venta de vehículos de alta gama, deportivos, SUV y clásicos.
+                Encuentra el auto de tus sueños con la mejor asesoría y garantía del mercado.
+            </p>
+            <ul>
+                <li>Vehículos certificados y garantizados</li>
+                <li>Asesoría personalizada en compra y venta</li>
+                <li>Financiamiento y seguros</li>
+                <li>Servicio de consignación</li>
+            </ul>
+            <!-- Botón que lleva a la galería -->
+            <a href="/galeria/" class="btn btn-motor btn-lg mt-3">
+                <i class="fas fa-car-side me-2"></i>Ver Inventario
+            </a>
+        </div>
+        <!-- Columna derecha: imagen de presentación -->
+        <div class="col-md-6 text-center">
+            <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80"
+                 alt="Auto de lujo"
+                 class="img-fluid rounded shadow">
+        </div>
+    </div>
+</section>
+
+<!-- Sección de beneficios diferenciales -->
+<section class="bg-white py-5">
+    <div class="container">
+        <h2 class="brand-font text-center mb-4">¿Por qué elegir Motor Elite?</h2>
+        <div class="row text-center">
+            <!-- Beneficio 1 -->
+            <div class="col-md-4 mb-4">
+                <i class="fas fa-award fa-3x mb-3"></i>
+                <h5>Autos Certificados</h5>
+                <p>Todos nuestros vehículos pasan por rigurosos controles de calidad y cuentan con garantía.</p>
+            </div>
+            <!-- Beneficio 2 -->
+            <div class="col-md-4 mb-4">
+                <i class="fas fa-handshake fa-3x mb-3"></i>
+                <h5>Asesoría Personalizada</h5>
+                <p>Te acompañamos en todo el proceso de compra o venta para que tomes la mejor decisión.</p>
+            </div>
+            <!-- Beneficio 3 -->
+            <div class="col-md-4 mb-4">
+                <i class="fas fa-shield-alt fa-3x mb-3"></i>
+                <h5>Confianza y Seguridad</h5>
+                <p>Más de 10 años de experiencia en el rubro automotriz de alta gama.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de logos de marcas destacadas -->
+<section class="container py-5">
+    <h2 class="brand-font text-center mb-4">Nuestras Marcas Destacadas</h2>
+    <div class="row text-center justify-content-center align-items-center">
+        <!-- Logo BMW -->
+        <div class="col-4 col-md-2 mb-4">
+            <img src="https://seeklogo.com/images/B/bmw-logo-248C3D90E6-seeklogo.com.png" alt="BMW" style="height:50px;">
+        </div>
+        <!-- Logo Mercedes-Benz -->
+        <div class="col-4 col-md-2 mb-4">
+            <img src="https://w7.pngwing.com/pngs/409/855/png-transparent-mercedes-logo-logo-mercedes-benz-logo-vector-diagram.png" alt="Mercedes-Benz" style="height:50px;">
+        </div>
+        <!-- Logo Porsche -->
+        <div class="col-4 col-md-2 mb-4">
+            <img src="https://static.vecteezy.com/system/resources/previews/020/500/807/original/porsche-brand-logo-car-symbol-design-german-automobile-illustration-free-vector.jpg" alt="Porsche" style="height:50px;">
+        </div>
+        <!-- Logo Audi -->
+        <div class="col-4 col-md-2 mb-4">
+            <img src="https://www.freepnglogos.com/uploads/audi-logo-21.png" alt="Audi" style="height:50px;">
+        </div>
+        <!-- Logo Ferrari -->
+        <div class="col-4 col-md-2 mb-4">
+            <img src="https://i.pinimg.com/originals/cd/36/19/cd3619f9e171f176bf0774017147170d.png" alt="Ferrari" style="height:50px;">
+        </div>
+        <!-- Logo Tesla (aunque dice Lamborghini en alt, ojo) -->
+        <div class="col-4 col-md-2 mb-4">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Tesla_logo.png" alt="Lamborghini" style="height:50px;">
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,10 @@
+
+<!-- Pegar dentro del <ul class="navbar-nav ..."> de core/base.html -->
+<li class="nav-item">
+  <a class="nav-link {% if request.resolver_match and request.resolver_match.app_name == 'catalog' %}active{% endif %}"
+     href="{% url 'catalog:browse' %}">Catálogo</a>
+</li>
+<li class="nav-item">
+  <a class="nav-link {% if request.resolver_match and request.resolver_match.app_name == 'contact' %}active{% endif %}"
+     href="{% url 'contact:contact' %}">Contacto</a>
+</li>

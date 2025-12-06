@@ -1,0 +1,91 @@
+{% extends 'core/base.html' %}
+{# Esta plantilla hereda de base.html para mantener la misma estructura (navbar, footer, estilos) #}
+
+{% block title %}Quiénes Somos | Motor Elite{% endblock %}
+{# Sobrescribe el bloque "title" de base.html para mostrar un título específico en esta página #}
+
+{% block content %}
+{# Bloque de contenido principal que se insertará en base.html #}
+
+<!-- Sección con historia, misión, visión y valores -->
+<section class="container py-5">
+    <div class="row align-items-center">
+
+        <!-- Columna con imagen de la empresa -->
+        <div class="col-md-6 mb-4 mb-md-0">
+            <img src="https://www.infobierzo.com/uploads/s1/55/28/66/1/coches-de-alta-gama.webp" 
+                 alt="Showroom Motor Elite" 
+                 class="img-fluid rounded shadow">
+        </div>
+
+        <!-- Columna con información de texto -->
+        <div class="col-md-6">
+            <h2 class="brand-font mb-3">Nuestra Historia</h2>
+            <p>
+                Motor Elite nació en 2015 con la visión de ofrecer a los amantes de los autos de lujo una experiencia única 
+                y transparente en la compra y venta de vehículos de alta gama. Nuestro equipo está formado por expertos apasionados 
+                por los motores y la excelencia en el servicio.
+            </p>
+
+            <!-- Subtítulo y descripción de la misión -->
+            <h3 class="mt-4 mb-2">Misión</h3>
+            <p>
+                Brindar asesoría integral y confianza a quienes buscan invertir en un auto de lujo, garantizando calidad, seguridad 
+                y satisfacción total.
+            </p>
+
+            <!-- Subtítulo y descripción de la visión -->
+            <h3 class="mt-4 mb-2">Visión</h3>
+            <p>
+                Ser la empresa líder en el mercado automotriz premium, reconocida por la excelencia y la innovación en el servicio.
+            </p>
+
+            <!-- Subtítulo y lista de valores -->
+            <h3 class="mt-4 mb-2">Valores</h3>
+            <ul>
+                <li>Transparencia en cada transacción</li>
+                <li>Compromiso con la calidad</li>
+                <li>Pasión por los autos y la satisfacción del cliente</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Sección con presentación del equipo -->
+<section class="container py-5">
+    <h2 class="brand-font mb-4 text-center">Nuestro Equipo</h2>
+    <div class="row text-center">
+
+        <!-- Perfil del Gerente General -->
+        <div class="col-md-4 mb-4">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" 
+                 class="rounded-circle mb-2" 
+                 width="100" 
+                 alt="Gerente">
+            <h5>Juan Pérez</h5>
+            <p>Gerente General</p>
+        </div>
+
+        <!-- Perfil de la Jefa de Ventas -->
+        <div class="col-md-4 mb-4">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" 
+                 class="rounded-circle mb-2" 
+                 width="100" 
+                 alt="Ventas">
+            <h5>María González</h5>
+            <p>Jefa de Ventas</p>
+        </div>
+
+        <!-- Perfil del Jefe Técnico -->
+        <div class="col-md-4 mb-4">
+            <img src="https://randomuser.me/api/portraits/men/54.jpg" 
+                 class="rounded-circle mb-2" 
+                 width="100" 
+                 alt="Técnico">
+            <h5>Carlos Ramírez</h5>
+            <p>Jefe Técnico</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,188 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Inventario de Vehículos | Motor Elite{% endblock %}
+
+{% block content %}
+
+<!-- Sección principal de lista de vehículos -->
+<section class="container py-5">
+    <h2 class="brand-font text-center mb-5">Nuestro Inventario Completo</h2>
+
+    <!-- Formulario de Filtros -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label for="condition" class="form-label">Condición</label>
+                    <select name="condition" id="condition" class="form-select">
+                        <option value="">Todas</option>
+                        <option value="new" {% if current_condition == 'new' %}selected{% endif %}>Nuevo</option>
+                        <option value="used" {% if current_condition == 'used' %}selected{% endif %}>Usado</option>
+                        <option value="refurbished" {% if current_condition == 'refurbished' %}selected{% endif %}>Reacondicionado</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="year" class="form-label">Año</label>
+                    <select name="year" id="year" class="form-select">
+                        <option value="">Todos</option>
+                        {% for y in year_choices %}
+                            <option value="{{ y }}" {% if current_year == y|stringformat:"i" %}selected{% endif %}>{{ y }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-motor w-100">Filtrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Grid con Bootstrap: 1 columna en móviles y 3 en pantallas grandes -->
+    <div class="row row-cols-1 row-cols-md-3 g-4 mb-5">
+        {% for vehicle in vehicles %}
+        <div class="col">
+            <div class="card shadow h-100 hover-card">
+                <div class="position-relative overflow-hidden" style="height: 250px;">
+                    {% if vehicle.image %}
+                        <img src="{{ vehicle.image.url }}" 
+                             class="card-img-top" 
+                             alt="{{ vehicle.brand }} {{ vehicle.model }}"
+                             style="width: 100%; height: 100%; object-fit: cover;">
+                    {% else %}
+                        <img src="https://via.placeholder.com/300x250?text=Sin+Imagen" 
+                             class="card-img-top" 
+                             alt="Sin imagen disponible"
+                             style="width: 100%; height: 100%; object-fit: cover;">
+                    {% endif %}
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ vehicle.brand }} {{ vehicle.model }}</h5>
+                    <p class="card-text text-muted mb-2">
+                        <i class="fas fa-calendar me-2"></i>{{ vehicle.year }}
+                        <br>
+                        <i class="fas fa-tachometer-alt me-2"></i>{{ vehicle.kilometers }} km
+                    </p>
+                    <p class="card-text mb-3">
+                        {% if vehicle.condition == 'new' %}
+                            <span class="badge bg-success">Nuevo</span>
+                        {% elif vehicle.condition == 'used' %}
+                            <span class="badge bg-warning">Usado</span>
+                        {% else %}
+                            <span class="badge bg-info">Recondicionado</span>
+                        {% endif %}
+                    </p>
+                    <h6 class="text-warning mb-3">
+                        <i class="fas fa-dollar-sign"></i>{{ vehicle.price|floatformat:2 }}
+                    </h6>
+                    <a href="{% url 'vehicles:vehicle_detail' vehicle.pk %}" 
+                       class="btn btn-motor mt-auto">
+                        <i class="fas fa-eye me-2"></i>Ver Detalles
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <h5>No hay vehículos disponibles en este momento.</h5>
+                <p>Vuelve pronto para ver nuestro inventario actualizado.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Paginación -->
+    {% if is_paginated %}
+    <nav aria-label="Page navigation" class="d-flex justify-content-center">
+        <ul class="pagination">
+            <!-- Primera página -->
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1">Primera</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">Primera</span>
+                </li>
+            {% endif %}
+
+            <!-- Página anterior -->
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link"><i class="fas fa-chevron-left"></i></span>
+                </li>
+            {% endif %}
+
+            <!-- Números de página (mostrar máximo 5 páginas) -->
+            {% for num in page_obj.paginator.page_range %}
+                {% if page_obj.number == num %}
+                    <li class="page-item active">
+                        <span class="page-link">
+                            {{ num }}
+                            <span class="visually-hidden">(current)</span>
+                        </span>
+                    </li>
+                {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+
+            <!-- Página siguiente -->
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link"><i class="fas fa-chevron-right"></i></span>
+                </li>
+            {% endif %}
+
+            <!-- Última página -->
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Última</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled">
+                    <span class="page-link">Última</span>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <!-- Información de paginación -->
+    <div class="text-center text-muted mt-3">
+        <small>
+            Página <strong>{{ page_obj.number }}</strong> de <strong>{{ page_obj.paginator.num_pages }}</strong>
+            (Total: <strong>{{ page_obj.paginator.count }}</strong> vehículos)
+        </small>
+    </div>
+    {% endif %}
+
+</section>
+
+<!-- CSS para efecto hover en tarjetas -->
+{% block extra_css %}
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(255, 111, 0, 0.3) !important;
+    }
+</style>
+{% endblock %}
+
+{% endblock %}

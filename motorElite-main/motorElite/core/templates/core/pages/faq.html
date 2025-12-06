@@ -1,0 +1,91 @@
+{% extends 'core/base.html' %}
+{# Esta plantilla hereda la estructura principal definida en base.html #}
+
+{% block title %}Preguntas Frecuentes | Motor Elite{% endblock %}
+{# Sobrescribe el título de la página en el bloque "title" #}
+
+{% block content %}
+{# Contenido principal de la página FAQ #}
+
+<!-- Sección principal de Preguntas Frecuentes -->
+<section class="container py-5">
+    <!-- Título de la sección -->
+    <h2 class="brand-font text-center mb-5">Preguntas Frecuentes</h2>
+
+    <!-- Acordeón de Bootstrap para preguntas y respuestas -->
+    <div class="accordion" id="faqAccordion">
+
+        <!-- Pregunta 1 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq1">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+                    ¿Todos los autos están certificados?
+                </button>
+            </h2>
+            <div id="collapse1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Sí, todos nuestros vehículos pasan por un estricto proceso de certificación y revisión técnica, garantizando calidad y seguridad.
+                </div>
+            </div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq2">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+                    ¿Puedo vender mi auto en Motor Elite?
+                </button>
+            </h2>
+            <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Por supuesto. Te asesoramos en todo el proceso para que obtengas la mejor oferta por tu vehículo de alta gama. También ofrecemos consignación.
+                </div>
+            </div>
+        </div>
+
+        <!-- Pregunta 3 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq3">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+                    ¿Ofrecen financiamiento y seguros?
+                </button>
+            </h2>
+            <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Sí, contamos con opciones de financiamiento y seguros adaptados a tus necesidades. Consulta con nuestros asesores.
+                </div>
+            </div>
+        </div>
+
+        <!-- Pregunta 4 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq4">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+                    ¿Puedo reservar un vehículo?
+                </button>
+            </h2>
+            <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Sí, puedes reservar cualquier vehículo disponible con una pequeña garantía. Contáctanos para más detalles.
+                </div>
+            </div>
+        </div>
+
+        <!-- Pregunta 5 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="faq5">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+                    ¿Realizan entregas a domicilio?
+                </button>
+            </h2>
+            <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Sí, ofrecemos servicio de entrega a domicilio en todo Chile para tu comodidad y seguridad.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

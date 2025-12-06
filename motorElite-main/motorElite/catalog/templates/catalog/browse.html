@@ -1,0 +1,59 @@
+
+{% extends 'core/base.html' %}
+{% block title %}Catálogo{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-3">Catálogo</h1>
+
+  <form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+      <select name="brand" class="form-select">
+        <option value="">Todas las marcas</option>
+        {% for b in brands %}
+          <option value="{{ b.id }}" {% if selected_brand|stringformat:"s" == b.id|stringformat:"s" %}selected{% endif %}>{{ b.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-auto">
+      <select name="category" class="form-select">
+        <option value="">Todas las categorías</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if selected_category|stringformat:"s" == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-auto">
+      <input type="number" name="year" class="form-control" placeholder="Año" value="{{ selected_year }}">
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-primary" type="submit">Filtrar</button>
+    </div>
+  </form>
+
+  <div class="row row-cols-1 row-cols-md-3 g-3">
+    {% for v in vehicles %}
+    <div class="col">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ v.model }} ({{ v.year }})</h5>
+          <p class="card-text">{{ v.description|default:"" }}</p>
+          {% if v.profile %}
+            <p class="mb-0"><strong>Marca:</strong> {{ v.profile.brand.name }}</p>
+            <p class="mb-0"><strong>Categoría:</strong> {{ v.profile.category.name }}</p>
+            {% with feats=v.profile.features.all %}
+              {% if feats %}
+                <p class="mb-0"><strong>Características:</strong>
+                  {% for f in feats %} {{ f.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                </p>
+              {% endif %}
+            {% endwith %}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No hay vehículos que coincidan con el filtro.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

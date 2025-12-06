@@ -1,0 +1,12 @@
+
+{% extends 'core/base.html' %}
+{% block title %}Página no encontrada{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="text-center">
+    <h1 class="display-5">404</h1>
+    <p class="lead mb-4">Lo sentimos, la página que buscas no existe.</p>
+    <a href="{% url 'home' %}" class="btn btn-primary">Volver al inicio</a>
+  </div>
+</div>
+{% endblock %}

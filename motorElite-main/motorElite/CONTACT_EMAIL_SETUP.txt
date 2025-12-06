@@ -1,0 +1,14 @@
+
+CONFIGURAR ENVÍO DE CORREO (Formulario de Contacto)
+
+1) Edita motorElite/motorElite/settings.py y completa:
+   EMAIL_HOST_USER = 'tu_correo@gmail.com'
+   EMAIL_HOST_PASSWORD = 'tu_app_password'   # crea un App Password si usas Gmail
+
+   Opcional: cambia EMAIL_HOST si no usas Gmail.
+
+2) Arranca el servidor
+   python manage.py runserver
+
+3) Prueba en: http://127.0.0.1:8000/contact/
+   Si hay errores al enviar, verás un mensaje explicando el problema (SMTP, credenciales, etc.).
